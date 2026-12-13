@@ -31,7 +31,7 @@ node scripts/fill.mjs --payload note.json --images ./images
 # 4. 让人去窗口里挑封面、检查正文、点发布
 ```
 
-配合 [小红书工作台](https://github.com/) 插件使用时，可以省掉 `--payload`：`node scripts/fill.mjs note-xxxx --images ./images` 会从 `$DSH_HOME/xhs-workbench/publish/` 读结构化发布包。
+配合「小红书工作台」插件（本机 DSH 插件，暂未单独开源）使用时，可以省掉 `--payload`：`node scripts/fill.mjs note-xxxx --images ./images` 会从 `$DSH_HOME/xhs-workbench/publish/` 读结构化发布包。
 
 ## 生成配图
 

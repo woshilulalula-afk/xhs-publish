@@ -43,7 +43,7 @@ node scripts/fill.mjs --payload note.json --images ./images
 
 发布包 JSON 的形状见 [references/payload.md](references/payload.md)。
 
-配合 [小红书工作台](https://github.com/) 插件时可以省掉 `--payload`：
+配合「小红书工作台」插件（本机 DSH 插件，暂未单独开源）时可以省掉 `--payload`：
 
 ```sh
 node scripts/fill.mjs note-f7b8417f --images ~/Pictures/xhs/cardio
