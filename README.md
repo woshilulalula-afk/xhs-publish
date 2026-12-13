@@ -70,6 +70,7 @@ node scripts/render-cards.mjs cards.json ./out
 | `scripts/probe.mjs` | 只读地打印页面结构，改版时用来修选择器 |
 | `scripts/render-cards.mjs` | HTML → PNG 图卡 |
 | `scripts/make-image.mjs` | 生成纯色占位图，测试用 |
+| `scripts/status.mjs` | 只读打印当前页面、登录状态和已填内容 |
 | `test/run.mjs` | 用本地仿真页面跑的端到端测试 |
 
 ## 限制

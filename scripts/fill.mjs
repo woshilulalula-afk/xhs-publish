@@ -162,12 +162,24 @@ try {
   await browser.send('Runtime.enable', {}, sessionId)
   await browser.send('DOM.enable', {}, sessionId)
 
-  const currentUrl = await browser.evaluate(sessionId, 'location.href')
+  let currentUrl = await browser.evaluate(sessionId, 'location.href')
   if (/\/login/i.test(currentUrl) && !testing) {
     throw new Error('当前是登录页。请先在专用 Chrome 里登录小红书创作者账号，再重新运行。')
   }
   if (!testing && !currentUrl.includes('creator.xiaohongshu.com')) {
     throw new Error(`当前标签页不是创作服务平台：${currentUrl}`)
+  }
+
+  // The window may be parked on another creator page (notifications, 数据, 技能中心…).
+  // Navigate back to the publish page instead of failing on missing inputs.
+  if (!testing && !currentUrl.includes('/publish/publish')) {
+    await browser.send('Page.navigate', { url: DEFAULT_URL }, sessionId)
+    await browser.waitForReady(sessionId)
+    currentUrl = await browser.evaluate(sessionId, 'location.href')
+    if (/\/login/i.test(currentUrl)) {
+      throw new Error('跳转发布页后被要求登录，登录态可能已过期，请在窗口里重新扫码。')
+    }
+    step(true, `已回到发布页：${currentUrl}`)
   }
   step(true, `已连接到 ${currentUrl}`)
 
