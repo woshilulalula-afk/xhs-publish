@@ -16,11 +16,25 @@ try {
     process.exit(0)
   }
   const sessionId = await browser.attach(page.targetId)
-  const state = await browser.evaluate(sessionId, `(() => ({
-    url: location.href,
-    title: document.querySelector('input[placeholder*="标题"]')?.value ?? '',
-    bodyLength: (document.querySelector('[contenteditable="true"]')?.innerText || '').length,
-  }))()`)
+
+  // A tab opened by launch.mjs is still about:blank for a moment; reading the
+  // login state before navigation lands reports a false "logged in".
+  let state
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    state = await browser.evaluate(sessionId, `(() => ({
+      url: location.href,
+      title: document.querySelector('input[placeholder*="标题"]')?.value ?? '',
+      bodyLength: (document.querySelector('[contenteditable="true"]')?.innerText || '').length,
+    }))()`)
+    if (state.url.includes(host)) break
+    await new Promise(done => setTimeout(done, 500))
+  }
+
+  if (!state.url.includes(host)) {
+    console.log(`标签页还没加载到创作服务平台（当前：${state.url}）。稍等几秒再查一次。`)
+    process.exit(0)
+  }
+
   const loggedIn = !/\/login/.test(state.url)
   console.log(`页面：${state.url}`)
   console.log(`登录：${loggedIn ? '已登录' : '未登录，需要在窗口里扫码'}`)
