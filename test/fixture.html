@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>发布笔记</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; padding: 24px; }
+    .tab { display: inline-block; padding: 8px 16px; border: 1px solid #ccc; cursor: pointer; }
+    .tab[aria-selected="true"] { background: #ffe3e0; border-color: #e8543f; }
+    input[placeholder] { display: block; width: 520px; margin: 16px 0; padding: 10px; font-size: 16px; }
+    #editor { min-height: 220px; border: 1px solid #ddd; padding: 12px; width: 520px; }
+    #upload { display: none; }
+    .panel { display: none; }
+    .panel[data-active="true"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="tab" id="tab-image" aria-selected="false">上传图文</div>
+  <div class="tab" id="tab-video" aria-selected="true">上传视频</div>
+
+  <div class="panel" id="panel-image">
+    <input type="file" id="upload" multiple accept="image/*">
+    <button id="pick" onclick="document.getElementById('upload').click()">上传图片</button>
+    <div id="file-count">已选 0 张</div>
+    <input type="text" placeholder="填写标题会有更多赞哦～" maxlength="20" id="title">
+    <div contenteditable="true" id="editor">旧的正文内容，应该被清空。</div>
+  </div>
+
+  <script>
+    const tabImage = document.getElementById('tab-image')
+    const tabVideo = document.getElementById('tab-video')
+    tabImage.addEventListener('click', () => {
+      tabImage.setAttribute('aria-selected', 'true')
+      tabVideo.setAttribute('aria-selected', 'false')
+      document.getElementById('panel-image').setAttribute('data-active', 'true')
+    })
+    document.getElementById('upload').addEventListener('change', event => {
+      document.getElementById('file-count').textContent = `已选 ${event.target.files.length} 张`
+    })
+  </script>
+</body>
+</html>
